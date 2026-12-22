@@ -116,15 +116,13 @@ sudo ip netns exec router tcpdump -i rtr-blue -ennv -c 2 icmp
 
 **TTL never went up.** The blue-side capture printed a forwarded *request* at 63 and then a newly created *reply* starting at 64. The reply went in the opposite direction and arrived on the red side at 63. The MAC addresses change between links; the end-to-end IP addresses do not change in this no-NAT lab. The two captures were separate runs, so their ICMP identifiers differ.
 
-## What to say in the interview
+## Engineering findings and troubleshooting methodology
 
-> I checked the link first, then the route, then forwarding. I used tcpdump to distinguish whether a frame reached the interface and how the headers changed after a router hop. I restored the broken link and repeated the same test to verify recovery.
+The diagnostic sequence isolated the link, routing, and forwarding layers independently. Packet captures on both router interfaces verified frame delivery, Ethernet header changes, and TTL decrement. Restoring the peer link and repeating the original connectivity test confirmed recovery.
 
-**Kubernetes connection:** A pod normally has its own network namespace, and the cluster networking plugin provides connectivity. This drill demonstrates the Linux primitives underneath; it doesn't prove Kubernetes, bridge, or NetworkPolicy behavior.
+**Connection to Kubernetes:** A Pod normally has its own network namespace, and the cluster networking plugin provides connectivity. This experiment validates the underlying Linux primitives; it does not independently validate Kubernetes networking, bridges, or NetworkPolicy behavior.
 
-**Short video:** Show the direct cable and the four ARP/ICMP lines. Cut to the routed diagram. Animate the request from red to blue (64 → 63), then the new reply from blue to red (64 → 63). Close on the link failure and recovery.
-
-**Checkpoint:** Direct traffic, ARP, link break/fix, and routed traffic are verified. Keep the namespaces for the next exercise. When finished, stop any running captures and delete only the three namespaces created for this lab:
+**Checkpoint:** Direct traffic, ARP, link failure and recovery, and routed traffic are verified. For cleanup, stop any running captures and delete only the three namespaces created for this lab:
 
 ```bash
 sudo ip netns del router
