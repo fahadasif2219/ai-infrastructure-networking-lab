@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pcap
+*.pcapng
+*.key
+*.pem
+kubeconfig*
+.venv/
+__pycache__/
+*.onnx
+**/onnxruntime_profile_*.json
+**/dog.jpg
+**/labels.txt
