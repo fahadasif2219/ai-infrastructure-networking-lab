@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" role="img" aria-labelledby="title desc">
+<title id="title">Lab 5a: one direct link and one routed path</title>
+<desc id="desc">Direct: red and blue share a subnet. Routed: the request travels red to blue with TTL 64 then 63, and the new reply travels blue to red with TTL 64 then 63.</desc>
+<defs>
+  <marker id="mint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l10 5-10 5z" fill="#71eed0"/></marker>
+  <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffca72"/></marker>
+</defs>
+<rect width="1080" height="680" rx="26" fill="#0b1323"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#f1f6ff">
+  <text x="42" y="49" font-size="15" fill="#71eed0" font-weight="700" letter-spacing="3">LAB 5A  /  UBUNTU MULTIPASS VM</text>
+  <text x="42" y="94" font-size="37" font-weight="750">Follow the packet</text>
+  <text x="43" y="124" font-size="18" fill="#a8bbd5">Linux namespaces · virtual Ethernet · ARP · IPv4 forwarding</text>
+  <rect x="42" y="151" width="996" height="174" rx="16" fill="#142238" stroke="#2e435f"/>
+  <text x="64" y="183" font-size="18" font-weight="700">01   DIRECT · SAME SUBNET</text>
+  <rect x="66" y="207" width="208" height="76" rx="12" fill="#432a3d" stroke="#c57a94"/>
+  <rect x="806" y="207" width="208" height="76" rx="12" fill="#1e3959" stroke="#6ca7e8"/>
+  <g font-size="19" font-weight="700" text-anchor="middle"><text x="170" y="238">RED</text><text x="910" y="238">BLUE</text></g>
+  <g font-family="monospace" font-size="15" text-anchor="middle" fill="#cfddf2"><text x="170" y="262">10.10.0.1/24</text><text x="910" y="262">10.10.0.2/24</text></g>
+  <path d="M274 248H806" stroke="#71eed0" stroke-width="3"/>
+  <text x="540" y="233" text-anchor="middle" font-size="16" fill="#71eed0">veth-red ↔ veth-blue</text>
+  <text x="540" y="301" text-anchor="middle" font-size="17" fill="#b9cbe2">ARP learns the peer MAC. ICMP tests reachability. No gateway.</text>
+  <rect x="42" y="345" width="996" height="288" rx="16" fill="#142238" stroke="#2e435f"/>
+  <text x="64" y="379" font-size="18" font-weight="700">02   ROUTED · TWO SUBNETS</text>
+  <rect x="66" y="405" width="195" height="73" rx="12" fill="#432a3d" stroke="#c57a94"/>
+  <rect x="421" y="401" width="238" height="80" rx="12" fill="#234457" stroke="#71eed0"/>
+  <rect x="819" y="405" width="195" height="73" rx="12" fill="#1e3959" stroke="#6ca7e8"/>
+  <g font-size="19" font-weight="700" text-anchor="middle"><text x="164" y="433">RED</text><text x="540" y="431">ROUTER</text><text x="916" y="433">BLUE</text></g>
+  <g font-family="monospace" font-size="14" text-anchor="middle" fill="#cfddf2"><text x="164" y="457">10.20.1.2/24</text><text x="540" y="455">10.20.1.1 | 10.20.2.1</text><text x="916" y="457">10.20.2.2/24</text></g>
+  <path d="M261 441H421M659 441H819" stroke="#879ab6" stroke-width="2"/>
+  <text x="341" y="427" text-anchor="middle" font-size="13" fill="#bacbe1">rtr-red capture</text>
+  <text x="739" y="427" text-anchor="middle" font-size="13" fill="#bacbe1">rtr-blue capture</text>
+  <path d="M166 527H910" stroke="#71eed0" stroke-width="3" marker-end="url(#mint)"/>
+  <path d="M914 574H170" stroke="#ffca72" stroke-width="3" marker-end="url(#gold)"/>
+  <path d="M540 483V589" stroke="#8ca2bf" stroke-dasharray="5 6"/>
+  <g text-anchor="middle" font-size="16" font-weight="700">
+  <text x="350" y="517" fill="#71eed0">Request · TTL 64</text><text x="730" y="517" fill="#71eed0">Forwarded request · TTL 63</text>
+  <text x="350" y="562" fill="#ffca72">Forwarded reply · TTL 63</text><text x="730" y="562" fill="#ffca72">New reply · TTL 64</text></g>
+  <text x="540" y="606" text-anchor="middle" font-size="16" fill="#b9cbe2">Across the router: new Ethernet header · same end-to-end IPs · TTL − 1</text>
+  <text x="43" y="660" font-size="14" fill="#a8bbd5">Both paths were tested. The direct cable remains in place during the routed drill.</text>
+</g></svg>
