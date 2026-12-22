@@ -142,12 +142,12 @@ The decisive evidence was **an empty EndpointSlice while the direct Pod still re
 
 No packet capture was collected for Lab 5b; this proof uses Kubernetes state and application-level probes. No GPU or fabric behavior is claimed.
 
-If sharing a screenshot, use the restored EndpointSlice and HTTP 200, or the compact evidence above. Do not publish node IPs, join tokens, or kubeconfig.
+**Evidence handling:** The table above records the observed lab results. Keep cluster join tokens, kubeconfig, and non-lab infrastructure identifiers out of shared diagnostic artifacts.
 
-When finished, delete the lab namespace only if you no longer need its test resources. That removes the test client, web Deployment, and Service; it does not remove the K3s cluster:
+## Cleanup
+
+Delete the lab namespace only if its test resources are no longer needed. This removes the test client, web Deployment, and Service; it does not remove the K3s cluster:
 
 ```bash
 sudo k3s kubectl delete namespace service-path-lab
 ```
-
-[Official Kubernetes Service debugging guide](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
